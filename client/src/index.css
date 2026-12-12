@@ -76,7 +76,8 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }  .stack-pulse {
+  }
+  .stack-pulse {
     display: none;
   }
 }
@@ -106,3 +107,24 @@
 .stack-pulse {
   animation: stack-pulse 3.5s ease-in-out infinite;
 }
+
+/* ---- Hero graphics animations (all disabled by the reduced-motion rule) ---- */
+@keyframes hv-dash { to { stroke-dashoffset: -40; } }
+.hv-dash-flow { animation: hv-dash 1.6s linear infinite; }
+
+@keyframes hv-pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+.hv-pulse { animation: hv-pulse 3s ease-in-out infinite; }
+
+@keyframes hv-spin { to { transform: rotate(360deg); } }
+.hv-spin-slow, .hv-spin-rev, .hv-spin-fast, .hv-orbit {
+  transform-box: view-box;
+  transform-origin: 250px 250px;
+}
+.hv-spin-slow { animation: hv-spin 60s linear infinite; }
+.hv-spin-rev  { animation: hv-spin 90s linear infinite reverse; }
+.hv-spin-fast { animation: hv-spin 18s linear infinite; }
+.hv-orbit     { animation: hv-spin 9s linear infinite; }
+
+@keyframes hv-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+.hv-blink { animation: hv-blink 1.4s steps(2, jump-none) infinite; }
+

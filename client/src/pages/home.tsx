@@ -14,6 +14,7 @@ import {
   ArrowRight
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { NeuralNetworkVisual, HoloCoreVisual } from "@/components/hero-visuals";
 
 // Grid layout: 3 cols on lg (two featured cards span 2 → 3 full rows),
 // 2 cols on md (first card spans 2 → 4 full rows). Keep featured cards first and last.
@@ -223,7 +224,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent z-20" />
         </div>
 
-        <div className="container mx-auto px-6 relative z-30">
+        <div className="container mx-auto px-6 relative z-30 xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,460px)] xl:gap-12 xl:items-center">
           <motion.div 
             initial="initial"
             animate="animate"
@@ -258,6 +259,16 @@ export default function Home() {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </a>
             </motion.div>
+          </motion.div>
+
+          {/* Decorative graphic, wide screens only */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="hidden xl:block"
+          >
+            <HoloCoreVisual />
           </motion.div>
         </div>
       </section>
@@ -408,6 +419,17 @@ export default function Home() {
               >
                 EC43AIQ, LLC is an independent technology and research company. Our work centers on experimentation, system design, and long-term research initiatives where AI, infrastructure, and data-intensive computing meet.
               </motion.p>
+
+              {/* Decorative neural-network graphic */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+                className="hidden sm:block mt-10 max-w-md mx-auto lg:mx-0"
+              >
+                <NeuralNetworkVisual />
+              </motion.div>
             </div>
 
             <ul className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 self-center">
