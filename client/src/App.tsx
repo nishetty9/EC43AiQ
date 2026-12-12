@@ -1,0 +1,23 @@
+import { Switch, Route } from "wouter";
+import { MotionConfig } from "framer-motion";
+import NotFound from "@/pages/not-found";
+import Home from "@/pages/home";
+
+function Router() {
+  return (
+    <Switch>
+      <Route path="/" component={Home} />
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <Router />
+    </MotionConfig>
+  );
+}
+
+export default App;

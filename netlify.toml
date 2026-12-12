@@ -1,0 +1,22 @@
+# Netlify build settings for the static site.
+# The Express server (server/) is not needed on Netlify: the contact form is disabled,
+# so the site is fully static.
+
+[build]
+  command = "npm run build:static"
+  publish = "dist/public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Unknown URLs load the app, which shows the custom "Page not found" page.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Long-term caching for fingerprinted build assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

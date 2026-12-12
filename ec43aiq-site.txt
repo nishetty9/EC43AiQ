@@ -1,5 +1,0 @@
-ec43aiq-site/
-├── index.html
-├── styles.css
-├── assets/
-│   └── logo.png   ← your uploaded logo
